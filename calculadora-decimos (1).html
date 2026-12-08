@@ -329,7 +329,12 @@
 
     // ---- 1. Décimos
     var html = '';
-    if (indep) {
+    if (!(sueldo > 0)) {
+      $('g-etq').textContent = 'Ingresa tu sueldo mensual';
+      $('g-cifra').textContent = '—';
+      $('g-sub').textContent = 'para calcular cuánto perderías de tus décimos';
+      $('mensaje-dec').innerHTML = '';
+    } else if (indep) {
       $('g-etq').textContent = 'Como no cobras décimos';
       $('g-cifra').textContent = '$0,00';
       $('g-sub').textContent = 'no pagas más aporte… pero mira cómo cambia tu jubilación';
@@ -346,11 +351,19 @@
     $('datos').innerHTML = html;
 
     // ---- 2. Simulador de jubilación
-    var prom = num('prom', 0);
-    var edad = num('edad', 60);
-    var anios = Math.floor(num('anios', 30));
+    var leer = function (id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; };
+    var prom = leer('prom');
+    var edad = leer('edad');
+    var anios = Math.floor(leer('anios'));
     var avisoJ = $('aviso-jub');
-    var cumple = anios >= 40 || (edad >= 60 && anios >= 30) || (edad >= 65 && anios >= 15) || (edad >= 70 && anios >= 10);
+    var error = '';
+    if (!(prom > 0)) error = 'Ingresa el promedio aproximado de tus 5 mejores años de sueldo.';
+    else if (!(edad >= 18 && edad <= 90)) error = 'Ingresa una edad de jubilación entre 18 y 90 años.';
+    else if (!(anios >= 0)) error = 'Ingresa los años de aporte que tendrás al jubilarte.';
+    else if (anios > edad - 15) error = 'Los años de aporte no pueden ser más que los años que habrás podido trabajar (desde los 15 años de edad). Revisa la edad y los años de aporte.';
+    var cumple = !error && (anios >= 40 || (edad >= 60 && anios >= 30) || (edad >= 65 && anios >= 15) || (edad >= 70 && anios >= 10));
+    if (!cumple && !error) error = 'Con esa edad y esos años de aporte todavía no cumplirías los requisitos de jubilación por vejez (60 años y 30 de aporte; 65 y 15; 70 y 10; o 40 años de aporte a cualquier edad).';
+    if (error) { prom = prom > 0 ? prom : 0; anios = anios >= 0 ? anios : 0; }
     var bHoy = prom;
     var bRef = indep ? (12 * prom) / 14 : (13 * prom + sbu) / 14;
     var pHoy = pension(bHoy, anios, sbu);
@@ -358,7 +371,7 @@
     var dif = pRef - pHoy;
 
     if (!cumple) {
-      avisoJ.textContent = 'Con esa edad y esos años de aporte todavía no cumplirías los requisitos de jubilación por vejez (60 años y 30 de aporte; 65 y 15; 70 y 10; o 40 años de aporte a cualquier edad).';
+      avisoJ.textContent = error;
       avisoJ.style.display = 'block';
       $('datos-pen').innerHTML = '';
       $('p-etq').textContent = 'Revisa tus datos';
