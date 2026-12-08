@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora: ¿cuánto te quitaría la reforma a los décimos? · Mónica Alemán</title>
+<meta name="description" content="Calcula cuánto perderías de tu décimo tercero y décimo cuarto, y cómo cambiaría tu pensión, con la reforma al IESS escondida en el Atraco Navideño, el proyecto de ley urgente del Gobierno.">
+<meta property="og:title" content="¿Cuánto te quitaría la reforma a los décimos?">
+<meta property="og:description" content="Calcula en segundos cuánto perderías de tus décimos con el Atraco Navideño.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #0b3a8c;
+    --azul-osc: #072a68;
+    --celeste: #1d9bd7;
+    --rojo: #c8102e;
+    --verde: #1a7f4b;
+    --texto: #1c2433;
+    --gris: #5b6577;
+    --linea: #dfe5ef;
+    --fondo: #f4f7fb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Barlow', system-ui, sans-serif; color: var(--texto); background: var(--fondo); line-height: 1.6; }
+  a { color: var(--azul); }
+
+  /* Navegación */
+  nav { background: #fff; border-bottom: 3px solid var(--celeste); position: sticky; top: 0; z-index: 10; }
+  .nav-in { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .marca { text-decoration: none; line-height: 1; }
+  .marca small { display: block; font-size: 13px; color: var(--azul); }
+  .marca strong { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; color: var(--celeste); text-transform: uppercase; letter-spacing: .5px; }
+  .nav-links a { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; font-weight: 600; text-decoration: none; margin-left: 24px; color: var(--azul); }
+
+  /* Encabezado */
+  header { background: linear-gradient(135deg, var(--azul) 0%, var(--azul-osc) 100%); color: #fff; padding: 64px 24px 56px; }
+  .hd-in { max-width: 820px; margin: 0 auto; }
+  .eyebrow { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 3px; font-size: 13px; color: var(--celeste); display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .eyebrow::before { content: ""; width: 36px; height: 2px; background: var(--celeste); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin-bottom: 18px; }
+  h1 em, h2 em { color: var(--celeste); }
+  .bajada { font-size: 18px; color: #d6e2f5; max-width: 640px; }
+
+  main { max-width: 820px; margin: -32px auto 0; padding: 0 24px 64px; }
+
+  /* Tarjetas */
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(11,58,140,.10); padding: 32px; margin-bottom: 28px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--azul); margin-bottom: 18px; line-height: 1.2; }
+  h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 15px; color: var(--gris); margin-bottom: 10px; }
+
+  /* Formulario */
+  .campo { margin-bottom: 22px; }
+  label.tit { display: block; font-weight: 600; margin-bottom: 8px; }
+  .entrada { display: flex; align-items: center; border: 2px solid var(--linea); border-radius: 10px; overflow: hidden; transition: border-color .2s; }
+  .entrada:focus-within { border-color: var(--celeste); }
+  .entrada span { padding: 0 14px; font-weight: 700; color: var(--gris); font-size: 20px; }
+  .entrada input { border: 0; outline: 0; padding: 14px 14px 14px 0; font-size: 22px; font-family: inherit; font-weight: 600; width: 100%; color: var(--texto); }
+  .opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .opcion input { position: absolute; opacity: 0; }
+  .opcion label { display: block; border: 2px solid var(--linea); border-radius: 10px; padding: 12px 14px; cursor: pointer; height: 100%; transition: all .15s; }
+  .opcion label b { display: block; color: var(--azul); }
+  .opcion label small { color: var(--gris); font-size: 13px; }
+  .opcion input:checked + label { border-color: var(--azul); background: #eef4fd; }
+  .opcion input:focus-visible + label { outline: 3px solid var(--celeste); outline-offset: 2px; }
+  .ayuda { font-size: 13px; color: var(--gris); margin-top: 6px; }
+  .aviso { background: #fff6e5; border-left: 4px solid #e0a100; padding: 10px 14px; border-radius: 6px; font-size: 14px; margin-top: 12px; display: none; }
+
+  /* Resultado */
+  .resultado { border-top: 4px solid var(--rojo); }
+  .grande { text-align: center; padding: 8px 0 24px; border-bottom: 1px solid var(--linea); margin-bottom: 24px; }
+  .grande .etq { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; color: var(--gris); font-size: 15px; }
+  .grande .cifra { font-family: 'Playfair Display', serif; font-size: clamp(44px, 9vw, 68px); color: var(--rojo); line-height: 1.1; margin: 6px 0; }
+  .grande .sub { color: var(--gris); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .dato { background: var(--fondo); border-radius: 10px; padding: 16px 18px; }
+  .dato .v { font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 700; color: var(--azul); line-height: 1.2; }
+  .dato .v.rojo { color: var(--rojo); }
+  .dato .v.verde { color: var(--verde); }
+  .dato .t { font-size: 14px; color: var(--gris); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 6px; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--linea); }
+  th { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; color: var(--gris); font-weight: 600; }
+  td.num { text-align: right; font-weight: 600; white-space: nowrap; }
+  th.num { text-align: right; }
+  .neg { color: var(--rojo); }
+  .mensaje { background: #eef4fd; border-radius: 10px; padding: 16px 18px; margin: 20px 0; font-size: 17px; }
+  .mensaje strong { color: var(--azul); }
+
+  /* Compartir */
+  .compartir { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 8px; padding: 12px 18px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; color: #fff; }
+  .btn.x { background: #111; }
+  .btn.wa { background: #1fa855; }
+  .btn.copiar { background: var(--azul); }
+
+  /* Explicación */
+  .explica p { margin-bottom: 14px; }
+  .explica ol { padding-left: 22px; margin-bottom: 14px; }
+  .explica li { margin-bottom: 8px; }
+  .lema { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; color: #fff; background: var(--rojo); border-radius: 10px; padding: 16px; text-align: center; font-size: 20px; margin: 22px 0 6px; }
+  .nota { font-size: 13px; color: var(--gris); }
+  .nota p { margin-bottom: 8px; }
+
+  footer { background: var(--azul-osc); color: #c4d3ee; text-align: center; padding: 28px 24px; font-size: 14px; }
+  footer a { color: #fff; }
+
+  .tabla-wrap { overflow-x: auto; }
+  .fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fila2 .entrada span { font-size: 15px; font-weight: 600; }
+  .disclaimer { font-size: 13px; color: var(--gris); background: var(--fondo); border-left: 4px solid var(--celeste); border-radius: 6px; padding: 12px 14px; margin-top: 18px; }
+  @media (max-width: 480px) { .fila2 { grid-template-columns: 1fr; gap: 0; } }
+  .paso { width: 36px; height: 36px; border-radius: 50%; background: var(--celeste); color: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  @media (max-width: 600px) {
+    table { font-size: 13px; table-layout: fixed; }
+    th, td { padding: 8px 3px; }
+    th { font-size: 11px; letter-spacing: .5px; }
+    th:first-child, td:first-child { width: 26%; }
+    td.num { white-space: normal; }
+    .nav-links a:not(:last-child) { display: none; }
+    .card { padding: 22px; }
+    header { padding: 44px 20px 52px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="marca" href="index.html"><small>Mónica</small><strong>Alemán</strong></a>
+    <div class="nav-links">
+      <a href="index.html#perfil">Perfil</a>
+      <a href="index.html#trabajos">Trabajo legislativo</a>
+      <a href="index.html">Inicio</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hd-in">
+    <div class="eyebrow">Calculadora ciudadana</div>
+    <h1>¿Cuánto te quitaría la reforma a <em>tus décimos?</em></h1>
+    <p class="bajada">Con la excusa de El Niño, el Gobierno envió una ley urgente que esconde una reforma permanente al IESS: cobra aporte sobre el décimo tercero y el décimo cuarto, y cambia la fórmula de las pensiones. Es el <strong>Atraco Navideño</strong>. Calcula cómo te afecta.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card" aria-labelledby="t-datos">
+    <h2 id="t-datos">Tus <em>datos</em></h2>
+
+    <div class="campo">
+      <label class="tit" for="sueldo">¿Cuánto ganas al mes? (sueldo bruto)</label>
+      <div class="entrada"><span>$</span><input id="sueldo" type="number" inputmode="decimal" min="0" step="1" value="500" aria-describedby="ayuda-sueldo"></div>
+      <p class="ayuda" id="ayuda-sueldo">El sueldo antes de descuentos, sin contar horas extra.</p>
+    </div>
+
+    <div class="campo">
+      <span class="tit" id="t-tipo" style="display:block;font-weight:600;margin-bottom:8px">¿Cómo estás afiliado?</span>
+      <div class="opciones" role="radiogroup" aria-labelledby="t-tipo">
+        <div class="opcion">
+          <input type="radio" name="tipo" id="t-privado" value="privado" checked>
+          <label for="t-privado"><b>Trabajador privado</b><small>Con patrono, sector privado</small></label>
+        </div>
+        <div class="opcion">
+          <input type="radio" name="tipo" id="t-publico" value="publico">
+          <label for="t-publico"><b>Servidor público</b><small>LOSEP, magisterio, Función Judicial</small></label>
+        </div>
+        <div class="opcion">
+          <input type="radio" name="tipo" id="t-municipal" value="municipal">
+          <label for="t-municipal"><b>Municipal o bancario</b><small>Municipios, bancos, entidades descentralizadas</small></label>
+        </div>
+        <div class="opcion">
+          <input type="radio" name="tipo" id="t-independiente" value="independiente">
+          <label for="t-independiente"><b>Independiente o voluntario</b><small>Sin patrono, no cobra décimos</small></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="aviso" id="aviso" role="status"></div>
+  </section>
+
+  <section class="card resultado" aria-live="polite" aria-labelledby="t-dec">
+    <div class="paso">1</div>
+    <h2 id="t-dec">Así cambian <em>tus décimos</em></h2>
+    <div class="grande">
+      <div class="etq" id="g-etq">Perderías de tus décimos</div>
+      <div class="cifra" id="g-cifra">−$94,50</div>
+      <div class="sub" id="g-sub">al año, todos los años</div>
+    </div>
+    <div class="grid" id="datos"></div>
+    <div class="mensaje" id="mensaje-dec"></div>
+  </section>
+
+  <section class="card resultado" aria-labelledby="t-pen">
+    <div class="paso">2</div>
+    <h2 id="t-pen">Simula <em>tu jubilación</em></h2>
+    <p class="ayuda" style="margin-bottom:18px">Llena estos datos aproximados para ver cómo cambiaría tu pensión mensual.</p>
+
+    <div class="campo">
+      <label class="tit" for="prom">Promedio aproximado de tus 5 mejores años de sueldo (al mes)</label>
+      <div class="entrada"><span>$</span><input id="prom" type="number" inputmode="decimal" min="0" step="1" value="500"></div>
+      <p class="ayuda">Si no lo sabes, pon tu sueldo actual o el que esperas tener en tus mejores años.</p>
+    </div>
+    <div class="fila2">
+      <div class="campo">
+        <label class="tit" for="edad">Edad a la que piensas jubilarte</label>
+        <div class="entrada"><input id="edad" type="number" min="40" max="90" step="1" value="60" style="padding-left:14px"><span>años</span></div>
+      </div>
+      <div class="campo">
+        <label class="tit" for="anios">Años de aporte que tendrás</label>
+        <div class="entrada"><input id="anios" type="number" min="0" max="50" step="1" value="30" style="padding-left:14px"><span>años</span></div>
+      </div>
+    </div>
+    <div class="aviso" id="aviso-jub" role="status"></div>
+
+    <div aria-live="polite">
+      <div class="grid" id="datos-pen"></div>
+      <div class="grande" style="border-bottom:0;margin-bottom:0;padding-bottom:8px">
+        <div class="etq" id="p-etq">Tu pensión bajaría</div>
+        <div class="cifra" id="p-cifra">−$0,00</div>
+        <div class="sub" id="p-sub">al mes</div>
+      </div>
+      <div class="mensaje" id="mensaje"></div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Importante:</strong> este cálculo supone que tus 5 mejores años de sueldo son todos posteriores a la reforma. Si son anteriores, tu pensión no cambia; si unos son anteriores y otros posteriores, el efecto sería menor, y la forma exacta de combinarlos la definiría el IESS en un reglamento que aún no existe. El valor final también depende de tu historia real de aportes, de las revalorizaciones anuales y de los límites de pensión mínima y máxima vigentes al jubilarte. Valores con el salario básico de 2027 ($500). Los jubilados actuales no se ven afectados.
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-comp">
+    <h3 id="t-comp">Comparte tu resultado</h3>
+    <div class="compartir">
+      <a class="btn x" id="b-x" target="_blank" rel="noopener">Compartir en X</a>
+      <a class="btn wa" id="b-wa" target="_blank" rel="noopener">Compartir en WhatsApp</a>
+      <button class="btn copiar" id="b-copiar" type="button">Copiar texto</button>
+    </div>
+  </section>
+
+  <section class="card explica" aria-labelledby="t-exp">
+    <h2 id="t-exp">¿Qué <em>cambia?</em></h2>
+    <p>El Ejecutivo envió a la Asamblea un proyecto calificado como urgente en materia económica. Tiene dos partes de peso muy distinto:</p>
+    <ol>
+      <li><strong>Medidas temporales para los afectados por El Niño</strong> (hasta el 31 de diciembre de 2027): diferimiento de cuotas de crédito, facilidades tributarias, protección a inquilinos, entre otras. Solo alcanzan a quienes constan en el registro oficial: unas 155 mil personas impactadas.</li>
+      <li><strong>Una reforma permanente al IESS</strong> que golpea a unos 3,4 millones de afiliados:
+        <ul style="padding-left:20px;margin-top:6px">
+          <li>El décimo tercero y el décimo cuarto pasan a pagar aporte al IESS, personal y patronal. Esto alcanza a unos 2,8 millones de trabajadores con patrono, privados y públicos.</li>
+          <li>La base de la pensión se calcula sumando todo lo aportado en el año, décimos incluidos, y <strong>dividiendo para 14 en lugar de 12</strong>. Como el décimo cuarto es igual para todos (un salario básico), quien gana más del básico ve bajar su base. Los cerca de 590 mil independientes y voluntarios, que no cobran décimos, ven bajar su base un 14,3%.</li>
+        </ul>
+      </li>
+    </ol>
+    <p>Por cada persona impactada por El Niño, unos 22 afiliados salen perjudicados. Y el sistema de pensiones no tiene relación con el fenómeno climático: el déficit del IESS es anterior.</p>
+    <div class="lema">Medidas temporales. Cobros permanentes.</div>
+  </section>
+
+  <section class="card nota" aria-labelledby="t-met">
+    <h3 id="t-met">Cómo se calcula</h3>
+    <p><strong>Es una estimación</strong> basada en el texto del proyecto (Disposiciones Reformatorias, que reforman los arts. 11 y 236 de la Ley de Seguridad Social y el art. 112 del Código del Trabajo) y en las tasas de aportación vigentes publicadas por el IESS: privado 9,45% personal y 11,15% patronal; servidor público 11,45% y 9,15%; municipal, bancario y entidades descentralizadas 11,45% y 11,15%.</p>
+    <p>El cálculo del costo para el empleador no incluye el fondo de reserva: el proyecto no aclara si también se pagará sobre los décimos, lo que encarecería aún más el empleo formal.</p>
+    <p>Usa el salario básico de 2027 ($500). Supone un sueldo igual durante todo el año. El décimo tercero equivale a un sueldo mensual y el décimo cuarto a un salario básico. La pensión se calcula con el promedio de los cinco mejores años (art. 229 LSS) multiplicado por el coeficiente del IESS según los años de aporte (75% con 30 años, 100% con 40), con los mínimos del art. 234 LSS y los máximos vigentes como porcentaje del salario básico. Con la reforma, cada año suma las bases, incluidos los décimos, y divide para 14.</p>
+    <p><strong>Los jubilados actuales no se ven afectados:</strong> la reforma no toca las pensiones que ya se pagan. El cambio de fórmula aplica solo a los años aportados después de que la ley entre en vigencia (Disposición Transitoria Cuarta). Si tus mejores años de sueldo son anteriores a la ley, tu pensión se calcula con la regla actual.</p>
+  </section>
+
+</main>
+
+<footer>
+  Mónica Alemán · Asambleísta por los Cantones de Pichincha · Asamblea Nacional del Ecuador · Período 2025–2029<br>
+  <a href="index.html">Volver al inicio</a>
+</footer>
+
+<script>
+(function () {
+  var TASAS = {
+    privado:       { per: 0.0945, pat: 0.1115, nombre: 'trabajador privado' },
+    publico:       { per: 0.1145, pat: 0.0915, nombre: 'servidor público' },
+    municipal:     { per: 0.1145, pat: 0.1115, nombre: 'trabajador municipal o bancario' },
+    independiente: { per: 0,      pat: 0,      nombre: 'afiliado independiente' }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) {
+    return '$' + Math.abs(n).toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+  var fmt0 = function (n) {
+    return '$' + Math.abs(n).toLocaleString('es-EC', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  };
+  var pct = function (n) {
+    return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('es-EC', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  };
+  var num = function (id, def) {
+    var v = parseFloat($(id).value);
+    return isFinite(v) && v >= 0 ? v : def;
+  };
+
+  var textoCompartir = '';
+
+  var SBU = 500;   // Salario básico unificado 2027
+  var PORC = 0.75; // Ejemplo: 30 años de aportes y 60 de edad
+
+  function calcular() {
+    var sueldo = num('sueldo', 0);
+    var sbu = SBU, porc = PORC;
+    var tipoEl = document.querySelector('input[name="tipo"]:checked');
+    var tipo = tipoEl ? tipoEl.value : 'privado';
+    var t = TASAS[tipo];
+    var indep = tipo === 'independiente';
+
+    var decimos = indep ? 0 : sueldo + sbu;
+    var pierde = decimos * t.per;
+    var empleador = decimos * t.pat;
+
+    var baseHoy = sueldo;
+    var baseRef = indep ? (12 * sueldo) / 14 : (13 * sueldo + sbu) / 14;
+    var penHoy = baseHoy * porc;
+    var penRef = baseRef * porc;
+    var difPen = penRef - penHoy;
+    var difBasePct = baseHoy > 0 ? ((baseRef - baseHoy) / baseHoy) * 100 : 0;
+
+    var aviso = $('aviso');
+    if (!indep && sueldo > 0 && sueldo < sbu) {
+      aviso.textContent = 'Tu sueldo es menor al salario básico. Si trabajas a tiempo completo, por ley no puede ser inferior al básico; si es a tiempo parcial, el décimo cuarto es proporcional y el resultado puede variar.';
+      aviso.style.display = 'block';
+    } else {
+      aviso.style.display = 'none';
+    }
+
+    // ---- 1. Décimos
+    var html = '';
+    if (indep) {
+      $('g-etq').textContent = 'Como no cobras décimos';
+      $('g-cifra').textContent = '$0,00';
+      $('g-sub').textContent = 'no pagas más aporte… pero mira cómo cambia tu jubilación';
+      $('mensaje-dec').innerHTML = 'El cobro sobre los décimos no te toca, pero <strong>la reforma igual te afecta en tu jubilación</strong>.';
+    } else {
+      $('g-etq').textContent = 'Perderías de tus décimos';
+      $('g-cifra').textContent = '−' + fmt(pierde);
+      $('g-sub').textContent = 'al año, todos los años (' + fmt(pierde / 12) + ' menos al mes si los cobras mensualizados)';
+      html += dato(fmt(decimos), 'Tus décimos al año (13.º + 14.º)', '');
+      html += dato('−' + fmt(pierde), 'Te descontarían (' + (t.per * 100).toLocaleString('es-EC') + '% de aporte personal)', 'rojo');
+      html += dato('+' + fmt(empleador), (tipo === 'publico' ? 'Pagaría de más el Estado, como tu empleador' : 'Pagaría de más tu empleador') + ' (' + (t.pat * 100).toLocaleString('es-EC') + '%)', '');
+      $('mensaje-dec').innerHTML = 'Hoy tus décimos llegan completos. Con la reforma, te descontarían <strong>' + fmt(pierde) + ' cada año</strong>, para siempre.';
+    }
+    $('datos').innerHTML = html;
+
+    // ---- 2. Simulador de jubilación
+    var prom = num('prom', 0);
+    var edad = num('edad', 60);
+    var anios = Math.floor(num('anios', 30));
+    var avisoJ = $('aviso-jub');
+    var cumple = anios >= 40 || (edad >= 60 && anios >= 30) || (edad >= 65 && anios >= 15) || (edad >= 70 && anios >= 10);
+    var bHoy = prom;
+    var bRef = indep ? (12 * prom) / 14 : (13 * prom + sbu) / 14;
+    var pHoy = pension(bHoy, anios, sbu);
+    var pRef = pension(bRef, anios, sbu);
+    var dif = pRef - pHoy;
+
+    if (!cumple) {
+      avisoJ.textContent = 'Con esa edad y esos años de aporte todavía no cumplirías los requisitos de jubilación por vejez (60 años y 30 de aporte; 65 y 15; 70 y 10; o 40 años de aporte a cualquier edad).';
+      avisoJ.style.display = 'block';
+      $('datos-pen').innerHTML = '';
+      $('p-etq').textContent = 'Revisa tus datos';
+      $('p-cifra').textContent = '—';
+      $('p-cifra').style.color = 'var(--gris)';
+      $('p-sub').textContent = '';
+      $('mensaje').innerHTML = '';
+    } else {
+      avisoJ.style.display = 'none';
+      $('datos-pen').innerHTML =
+        dato(fmt(pHoy), 'Con la ley actual, tu pensión sería (al mes)', '') +
+        dato(fmt(pRef), 'Con la reforma, tu pensión sería (al mes)', dif < -0.005 ? 'rojo' : '');
+      var baja = dif < -0.005;
+      $('p-etq').textContent = baja ? 'Tu pensión bajaría' : 'Tu pensión';
+      $('p-cifra').textContent = baja ? '−' + fmt(dif) : 'No cambia';
+      $('p-cifra').style.color = baja ? '' : 'var(--azul)';
+      $('p-sub').textContent = baja ? 'al mes, unos ' + fmt(dif * 13) + ' al año (incluida la 13.ª pensión)' : 'aunque ' + (indep ? 'aportes lo mismo' : 'pagues más por tus décimos');
+      var m;
+      if (indep && baja) {
+        m = 'Aportas lo mismo, pero el IESS dividiría tu aporte para 14: <strong>tu pensión sería ' + fmt(dif) + ' menor cada mes</strong>.';
+      } else if (baja) {
+        m = '<strong>Aportas más y te jubilas con menos:</strong> pagas más por tus décimos y tu pensión sería ' + fmt(dif) + ' menor cada mes.';
+      } else if (!indep) {
+        m = 'Pagas más por tus décimos y <strong>tu pensión no mejora ni un centavo</strong>.';
+      } else {
+        m = 'Con estos datos, tu pensión queda en el mínimo o el máximo legal, así que no cambiaría.';
+      }
+      $('mensaje').innerHTML = m;
+    }
+
+    // ---- Compartir
+    var url = location.href.split('#')[0];
+    if (indep) {
+      textoCompartir = (cumple && dif < -0.005) ? 'Con el #AtracoNavideño, aunque aporto lo mismo, mi jubilación podría ser ' + fmt(dif) + ' menor cada mes. Calcula cuánto pierdes tú:' : 'El #AtracoNavideño divide para 14 lo que aportan los afiliados independientes y voluntarios. Calcula cuánto pierdes tú:';
+    } else {
+      textoCompartir = 'Con el #AtracoNavideño, perdería ' + fmt(pierde) + ' al año de mis décimos' + (cumple && dif < -0.005 ? ', y mi jubilación podría ser ' + fmt(dif) + ' menor cada mes' : '') + '. Calcula cuánto pierdes tú:';
+    }
+    $('b-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(textoCompartir) + '&url=' + encodeURIComponent(url);
+    $('b-wa').href = 'https://wa.me/?text=' + encodeURIComponent(textoCompartir + ' ' + url);
+  }
+
+  // Coeficientes del IESS por años de aporte (10 a 35 años: +1,25 puntos por año)
+  var COEF_ALTO = { 36: 0.8325, 37: 0.8605, 38: 0.8970, 39: 0.9430 };
+  function coeficiente(n) {
+    if (n >= 40) return 1;
+    if (n >= 36) return COEF_ALTO[n];
+    if (n >= 10) return 0.5 + (n - 10) * 0.0125;
+    return 0.5;
+  }
+  // Pensión mínima (art. 234 LSS) y máxima, como porcentaje del salario básico
+  function minimo(n, sbu) {
+    var f = n >= 40 ? 1 : n >= 36 ? 0.9 : n >= 31 ? 0.8 : n >= 21 ? 0.7 : n >= 11 ? 0.6 : 0.5;
+    return f * sbu;
+  }
+  function maximo(n, sbu) {
+    var f = n >= 40 ? 5.5 : n >= 35 ? 5 : n >= 30 ? 4.5 : n >= 25 ? 4 : n >= 20 ? 3.5 : n >= 15 ? 3 : 2.5;
+    return f * sbu;
+  }
+  function pension(base, n, sbu) {
+    return Math.min(Math.max(base * coeficiente(n), minimo(n, sbu)), maximo(n, sbu));
+  }
+
+  function dato(v, t, c) {
+    return '<div class="dato"><div class="v ' + c + '">' + v + '</div><div class="t">' + t + '</div></div>';
+  }
+
+  $('b-copiar').addEventListener('click', function () {
+    var txt = textoCompartir + ' ' + location.href.split('#')[0];
+    var btn = this;
+    var listo = function () { btn.textContent = '¡Copiado!'; setTimeout(function () { btn.textContent = 'Copiar texto'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(listo, function () { prompt('Copia este texto:', txt); });
+    } else {
+      prompt('Copia este texto:', txt);
+    }
+  });
+
+  var promEditado = false;
+  $('prom').addEventListener('input', function () { promEditado = true; });
+  $('sueldo').addEventListener('input', function () { if (!promEditado) { $('prom').value = $('sueldo').value; } });
+  ['sueldo', 'prom', 'edad', 'anios'].forEach(function (id) { $(id).addEventListener('input', calcular); });
+  document.querySelectorAll('input[name="tipo"]').forEach(function (r) { r.addEventListener('change', calcular); });
+  calcular();
+})();
+</script>
+</body>
+</html>
