@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conectar cuenta de X</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0D3B8C; color: #fff;
+         font-family: Barlow, system-ui, sans-serif; text-align: center; padding: 1.5rem; box-sizing: border-box; }
+  .caja { max-width: 28rem; background: rgba(255,255,255,.08); border-top: 4px solid #1B9BD1; padding: 2rem 1.5rem; border-radius: 6px; }
+  h1 { font-size: 1.4rem; margin: 0 0 .8rem; }
+  p { margin: 0; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="caja">
+  <h1 id="titulo">Conectando…</h1>
+  <p id="detalle">Un momento, por favor.</p>
+</div>
+<script>
+// Paso de un solo uso para el tuit diario: X manda aquí un código que dura
+// 30 segundos, y esta página se lo pasa al workflow "Conectar cuenta de X"
+// que está esperando en GitHub. El código no sirve sin las claves secretas
+// que solo tiene ese workflow.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = q.get('code'), state = q.get('state') || '';
+  function mostrar(t, d) { document.getElementById('titulo').textContent = t; document.getElementById('detalle').textContent = d; }
+  if (q.get('error')) { mostrar('No se autorizó', 'X respondió: ' + q.get('error') + '. Vuelve a correr el workflow en GitHub.'); return; }
+  if (!code || !/^tuit-[0-9a-f]{32}$/.test(state)) { mostrar('Nada que hacer aquí', 'Esta página solo se usa al conectar la cuenta de X desde GitHub.'); return; }
+  fetch('https://ntfy.sh/' + state, { method: 'POST', body: code })
+    .then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      history.replaceState(null, '', location.pathname);
+      mostrar('¡Listo!', 'Vuelve a la pestaña de GitHub: en unos segundos dirá "Cuenta conectada". Ya puedes cerrar esta.');
+    })
+    .catch(function () { mostrar('No se pudo enviar', 'Revisa tu conexión y vuelve a correr el workflow en GitHub.'); });
+})();
+</script>
+</body>
+</html>

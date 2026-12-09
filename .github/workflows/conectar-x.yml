@@ -1,0 +1,33 @@
+# Se corre UNA vez (o si X pide volver a conectar): enlaza la cuenta de X que
+# publicará el tuit diario. Instrucciones en el PR / README.
+name: Conectar cuenta de X
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: cuenta-x
+  cancel-in-progress: false
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Abre el enlace que aparece aquí
+        run: node scripts/tuit-diario.mjs conectar
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+      - name: Guardar el acceso
+        if: hashFiles('.x-token/token.enc') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .x-token
+          key: x-token-${{ github.run_id }}-${{ github.run_attempt }}

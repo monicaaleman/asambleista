@@ -1,0 +1,52 @@
+# Publica cada día, a las 8:00 a. m. de Ecuador, un tuit con los días que
+# faltan del plazo de 180 días de la ONU (o los días de retraso, si ya venció).
+# El texto lo arma scripts/tuit-diario.mjs.
+name: Tuit diario del contador ONU
+
+on:
+  schedule:
+    # 13:00 UTC = 8:00 a. m. en Ecuador. GitHub a veces se retrasa unos minutos.
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: '¿Solo mostrar el tuit, sin publicarlo?'
+        type: choice
+        options: ['si', 'no']
+        default: 'si'
+
+# Un solo proceso a la vez con el acceso a X (también lo usa conectar-x.yml)
+concurrency:
+  group: cuenta-x
+  cancel-in-progress: false
+
+jobs:
+  tuitear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Traer el acceso guardado
+        uses: actions/cache/restore@v4
+        with:
+          path: .x-token
+          key: x-token-${{ github.run_id }}
+          restore-keys: x-token-
+      - name: Publicar en X
+        run: node scripts/tuit-diario.mjs publicar
+        env:
+          PRUEBA: ${{ github.event_name == 'workflow_dispatch' && inputs.prueba || 'no' }}
+          X_INCLUIR_ENLACE: ${{ vars.X_INCLUIR_ENLACE }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+      - name: Guardar el acceso renovado
+        if: always() && hashFiles('.x-token/token.enc') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .x-token
+          key: x-token-${{ github.run_id }}-${{ github.run_attempt }}
