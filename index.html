@@ -580,6 +580,18 @@ footer {
   .onu-celda { min-width: 0; flex: 1; padding: .6rem .2rem .45rem; }
 }
 @media (prefers-reduced-motion: reduce) { .onu-punto { animation: none; } }
+.onu-compartir { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .8rem; }
+.onu-compartir-lbl {
+  font-family: var(--cond); font-size: .7rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); margin-right: .2rem;
+}
+.onu-btn {
+  font-family: var(--cond); font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+  color: var(--blanco); background: rgba(0,0,0,.2); border: 1px solid rgba(233,196,106,.45);
+  padding: .45rem .75rem; min-height: 36px; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; transition: background .2s, color .2s;
+}
+.onu-btn:hover, .onu-btn:focus-visible { background: var(--onu-amarillo); color: var(--onu-rojo); outline: none; }
 
 /* ── RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 900px) {
@@ -619,6 +631,13 @@ footer {
       <div class="onu-barra"><div class="onu-barra-fill" id="onu-barra"></div></div>
       <div class="onu-barra-txt"><span id="onu-pasados">Día 1 de 180</span><span id="onu-pct">0%</span></div>
       <p class="onu-vence" id="onu-vence">El plazo vence el <strong>6 de junio de 2027</strong>.</p>
+      <div class="onu-compartir">
+        <span class="onu-compartir-lbl">Compartir</span>
+        <a class="onu-btn" id="onu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="onu-btn" id="onu-x" href="#" target="_blank" rel="noopener">X</a>
+        <a class="onu-btn" id="onu-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="onu-btn" id="onu-copiar" type="button">Copiar</button>
+      </div>
     </div>
   </div>
   <details class="onu-mas">
@@ -745,6 +764,37 @@ footer {
   }
   tick();
   setInterval(tick, 1000);
+
+  // ── Compartir ──
+  var URL_CONTADOR = 'https://monicaaleman.github.io/asambleista/#plazo-onu';
+  function mensaje() {
+    var resta = FIN.getTime() - Date.now();
+    var dias = Math.floor(resta / DIA); // igual que el número grande del contador
+    var texto;
+    if (resta <= 0) {
+      var v = Math.floor(-resta / DIA);
+      texto = 'Ecuador ya incumplió el plazo de 180 días que le dio el Comité de Derechos Humanos de la ONU para cumplir su dictamen' + (v > 0 ? ' (venció hace ' + v + (v === 1 ? ' día' : ' días') + ')' : '') + '.';
+    } else {
+      texto = (dias === 0 ? 'Falta menos de un día' : (dias === 1 ? 'Falta 1 día' : 'Faltan ' + dias + ' días')) + ' para que Ecuador cumpla el dictamen del Comité de Derechos Humanos de la ONU.';
+    }
+    return texto + ' Mira el contador aquí:';
+  }
+  function enlaces() {
+    var m = mensaje();
+    $('onu-wa').href = 'https://wa.me/?text=' + encodeURIComponent(m + ' ' + URL_CONTADOR);
+    $('onu-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(m) + '&url=' + encodeURIComponent(URL_CONTADOR);
+    $('onu-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(URL_CONTADOR) + '&quote=' + encodeURIComponent(m);
+  }
+  enlaces();
+  setInterval(enlaces, 60000);
+  ['onu-wa','onu-x','onu-fb'].forEach(function (id) { $(id).addEventListener('click', enlaces); });
+  $('onu-copiar').addEventListener('click', function () {
+    var btn = this, texto = mensaje() + ' ' + URL_CONTADOR;
+    function listo() { btn.textContent = '¡Copiado!'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(listo, function () { window.prompt('Copia este mensaje:', texto); });
+    } else { window.prompt('Copia este mensaje:', texto); }
+  });
 })();
 </script>
 
