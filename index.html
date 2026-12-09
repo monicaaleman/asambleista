@@ -688,6 +688,7 @@ footer {
           <span id="onu-pct">0%</span>
         </div>
         <p class="onu-vence" id="onu-vence">El plazo vence el <strong>6 de junio de 2027</strong>.</p>
+        <div class="onu-fuente" style="margin-top:.75rem">Notificado a Ecuador el 8 de diciembre de 2026 · el plazo corre desde el 9 de diciembre</div>
       </div>
     </div>
   </div>
@@ -695,15 +696,17 @@ footer {
 
 <script>
 (function () {
-  // Fecha desde la que corren los 180 días (hora de Ecuador, UTC-5).
+  // Primer día del plazo (hora de Ecuador, UTC-5). Ecuador fue notificado el
+  // 8 de diciembre de 2026, así que el día 1 es el 9 de diciembre.
   // Para cambiarla, edita solo esta línea.
-  var INICIO = new Date('2026-12-08T00:00:00-05:00');
+  var INICIO = new Date('2026-12-09T00:00:00-05:00');
   var PLAZO_DIAS = 180;
   var DIA = 86400000;
   var FIN = new Date(INICIO.getTime() + PLAZO_DIAS * DIA);
 
   var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  var finLocal = new Date(FIN.getTime() - 5 * 3600000); // fecha vista en Ecuador
+  // Último día del plazo (el reloj llega a cero al terminar ese día), visto en Ecuador
+  var finLocal = new Date(FIN.getTime() - 1 - 5 * 3600000);
   var finTxt = finLocal.getUTCDate() + ' de ' + meses[finLocal.getUTCMonth()] + ' de ' + finLocal.getUTCFullYear();
 
   function $(id) { return document.getElementById(id); }
