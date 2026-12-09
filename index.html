@@ -504,14 +504,12 @@ footer {
 
 /* ── CONTADOR PLAZO ONU (franja superior) ─────────────────── */
 .onu-banner {
-  --onu-rojo: #B3001B;
-  --onu-amarillo: #FFD100;
-  background:
-    repeating-linear-gradient(135deg, rgba(0,0,0,.07) 0 14px, transparent 14px 28px),
-    var(--onu-rojo);
+  --onu-rojo: #7A1626;
+  --onu-amarillo: #E9C46A;
+  background: var(--onu-rojo);
   color: var(--blanco);
   padding: 1.75rem 2rem 1.25rem;
-  border-bottom: 6px solid var(--onu-amarillo);
+  border-bottom: 3px solid var(--onu-amarillo);
 }
 .onu-in {
   max-width: 1100px; margin: 0 auto;
@@ -527,7 +525,6 @@ footer {
 .onu-punto {
   width: 9px; height: 9px; border-radius: 50%;
   background: var(--onu-amarillo); flex: none;
-  animation: onuLatido 1.6s ease-in-out infinite;
 }
 @keyframes onuLatido { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
 .onu-titulo {
@@ -537,7 +534,7 @@ footer {
 .onu-titulo em { font-style: italic; color: var(--onu-amarillo); }
 .onu-reloj { display: flex; gap: .5rem; }
 .onu-celda {
-  background: rgba(0,0,0,.28); border: 1px solid rgba(255,209,0,.35);
+  background: rgba(0,0,0,.18); border: 1px solid rgba(233,196,106,.25);
   padding: .7rem .6rem .5rem; min-width: 4.6rem; text-align: center;
 }
 .onu-num {
