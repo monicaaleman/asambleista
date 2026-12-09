@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora: ¿cuánto te quitaría la reforma a los décimos? · Mónica Alemán</title>
+<title>Calculadora: ¿cuánto te quitaría la reforma de Noboa a tus décimos y cómo cambia tu jubilación? · Mónica Alemán</title>
 <meta name="description" content="Calcula cuánto perderías de tu décimo tercero y décimo cuarto, y cómo cambiaría tu pensión, con la reforma al IESS escondida en el Atraco Navideño, el proyecto de ley urgente del Gobierno.">
-<meta property="og:title" content="¿Cuánto te quitaría la reforma a los décimos?">
+<meta property="og:title" content="¿Cuánto te quitaría la reforma de Noboa a tus décimos y cómo cambia tu jubilación?">
 <meta property="og:description" content="Calcula en segundos cuánto perderías de tus décimos con el Atraco Navideño.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,11 @@
   h1 em, h2 em { color: var(--celeste); }
   .bajada { font-size: 18px; color: #d6e2f5; max-width: 640px; }
 
+  .indice { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .indice a { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.35); border-radius: 30px; padding: 8px 18px 8px 8px; color: #fff; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; font-size: 15px; font-weight: 600; }
+  .indice a:hover { background: rgba(255,255,255,.2); }
+  .indice span { width: 28px; height: 28px; border-radius: 50%; background: var(--celeste); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  h2[id] { scroll-margin-top: 90px; }
   main { max-width: 820px; margin: -32px auto 0; padding: 0 24px 64px; }
 
   /* Tarjetas */
@@ -143,8 +148,12 @@
 <header>
   <div class="hd-in">
     <div class="eyebrow">Calculadora ciudadana</div>
-    <h1>¿Cuánto te quitaría la reforma a <em>tus décimos?</em></h1>
+    <h1>¿Cuánto te quitaría la reforma de Noboa a <em>tus décimos</em> y cómo cambia <em>tu jubilación?</em></h1>
     <p class="bajada">Con la excusa de El Niño, el Gobierno envió una ley urgente que esconde una reforma permanente al IESS: cobra aporte sobre el décimo tercero y el décimo cuarto, y cambia la fórmula de las pensiones. Es el <strong>Atraco Navideño</strong>. Calcula cómo te afecta.</p>
+    <ol class="indice">
+      <li><a href="#t-datos"><span>1</span>Calculadora de décimos</a></li>
+      <li><a href="#t-pen"><span>2</span>Cálculo de jubilación</a></li>
+    </ol>
   </div>
 </header>
 
