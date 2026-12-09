@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mónica Alemán · Asambleísta por los Cantones de Pichincha</title>
+<!-- Tarjeta al compartir: la imagen la actualiza cada día .github/workflows/tarjeta-onu.yml -->
+<meta name="description" content="Cuenta regresiva: Ecuador tiene 180 días para cumplir el dictamen del Comité de Derechos Humanos de la ONU sobre Rafael Correa.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mónica Alemán · Asambleísta">
+<meta property="og:title" content="¿Cuántos días le quedan a Ecuador para cumplir el dictamen de la ONU?">
+<meta property="og:description" content="Restituir los derechos políticos de Rafael Correa, devolverle su pensión vitalicia, revisar el caso Sobornos y repararlo integralmente.">
+<meta property="og:url" content="https://monicaaleman.github.io/asambleista/">
+<meta property="og:image" content="https://monicaaleman.github.io/asambleista/og-plazo-onu.png?v=2026-12-09">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Contador de días del plazo de la ONU para Ecuador">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://monicaaleman.github.io/asambleista/og-plazo-onu.png?v=2026-12-09">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ── Variables ────────────────────────────────────────────── */
@@ -766,7 +779,6 @@ footer {
   setInterval(tick, 1000);
 
   // ── Compartir ──
-  var URL_CONTADOR = 'https://monicaaleman.github.io/asambleista/#plazo-onu';
   function mensaje() {
     var resta = FIN.getTime() - Date.now();
     var dias = Math.floor(resta / DIA); // igual que el número grande del contador
@@ -779,8 +791,14 @@ footer {
     }
     return texto + ' Mira el contador aquí:';
   }
+  // Se agrega ?d=<días> para que X y WhatsApp vean un enlace nuevo cada día
+  // y muestren la tarjeta de hoy, no una guardada de días anteriores.
+  function urlHoy() {
+    var r = FIN.getTime() - Date.now();
+    return 'https://monicaaleman.github.io/asambleista/?d=' + (r > 0 ? Math.floor(r / DIA) : 'v' + Math.floor(-r / DIA)) + '#plazo-onu';
+  }
   function enlaces() {
-    var m = mensaje();
+    var m = mensaje(), URL_CONTADOR = urlHoy();
     $('onu-wa').href = 'https://wa.me/?text=' + encodeURIComponent(m + ' ' + URL_CONTADOR);
     $('onu-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(m) + '&url=' + encodeURIComponent(URL_CONTADOR);
     $('onu-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(URL_CONTADOR) + '&quote=' + encodeURIComponent(m);
@@ -789,7 +807,7 @@ footer {
   setInterval(enlaces, 60000);
   ['onu-wa','onu-x','onu-fb'].forEach(function (id) { $(id).addEventListener('click', enlaces); });
   $('onu-copiar').addEventListener('click', function () {
-    var btn = this, texto = mensaje() + ' ' + URL_CONTADOR;
+    var btn = this, texto = mensaje() + ' ' + urlHoy();
     function listo() { btn.textContent = '¡Copiado!'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2000); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(texto).then(listo, function () { window.prompt('Copia este mensaje:', texto); });
