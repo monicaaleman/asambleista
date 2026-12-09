@@ -502,6 +502,97 @@ footer {
 .d3 { animation-delay:.34s; } .d4 { animation-delay:.46s; }
 .d5 { animation-delay:.58s; }
 
+/* ── CONTADOR PLAZO ONU (franja superior) ─────────────────── */
+.onu-banner {
+  --onu-rojo: #0092DC; /* celeste del logo */
+  --onu-amarillo: #0D3B8C; /* azul oscuro de la página */
+  background: var(--onu-rojo);
+  color: var(--blanco);
+  padding: 1.75rem 2rem 1.25rem;
+  border-bottom: 3px solid var(--onu-amarillo);
+}
+.onu-in {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0,1.1fr) auto minmax(0,1fr);
+  gap: 2rem; align-items: center;
+}
+.onu-eyebrow {
+  font-family: var(--cond); font-size: .72rem; font-weight: 800;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--blanco); margin-bottom: .4rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.onu-punto {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--blanco); flex: none;
+}
+@keyframes onuLatido { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+.onu-titulo {
+  font-family: var(--display); font-weight: 900;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.08;
+}
+.onu-titulo em { font-style: italic; color: var(--onu-amarillo); }
+.onu-reloj { display: flex; gap: .5rem; }
+.onu-celda {
+  background: var(--onu-amarillo); border: 1px solid rgba(255,255,255,.25);
+  padding: .7rem .6rem .5rem; min-width: 4.6rem; text-align: center;
+}
+.onu-num {
+  font-family: var(--cond); font-weight: 800;
+  font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1;
+  color: var(--blanco); font-variant-numeric: tabular-nums;
+}
+.onu-unidad {
+  font-family: var(--cond); font-size: .62rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,.85); margin-top: .3rem;
+}
+.onu-barra { height: 8px; background: rgba(255,255,255,.3); overflow: hidden; }
+.onu-barra-fill { height: 100%; background: var(--onu-amarillo); width: 0; transition: width .6s ease; }
+.onu-barra-txt {
+  display: flex; justify-content: space-between; gap: 1rem; margin-top: .4rem;
+  font-family: var(--cond); font-size: .7rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.85);
+}
+.onu-vence { margin-top: .7rem; font-size: 1rem; line-height: 1.4; }
+.onu-vence strong { color: var(--onu-amarillo); }
+.onu-mas { max-width: 1100px; margin: 1rem auto 0; border-top: 1px solid rgba(255,255,255,.2); padding-top: .7rem; }
+.onu-mas summary {
+  cursor: pointer; font-family: var(--cond); font-size: .8rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--blanco);
+}
+.onu-mas summary:hover { text-decoration: underline; }
+.onu-mas p { margin: .8rem 0 .6rem; line-height: 1.7; max-width: 860px; color: rgba(255,255,255,.9); }
+.onu-lista { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: .5rem 1.5rem; }
+.onu-lista li { padding-left: 1.2rem; position: relative; line-height: 1.5; font-size: .95rem; }
+.onu-lista li::before { content: ''; position: absolute; left: 0; top: .6em; width: 9px; height: 3px; background: var(--onu-amarillo); }
+.onu-fuente {
+  font-family: var(--cond); font-size: .68rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.7); margin-top: .8rem;
+}
+@media (max-width: 900px) {
+  .onu-in { grid-template-columns: 1fr; gap: 1.1rem; }
+}
+@media (max-width: 420px) {
+  .onu-banner { padding: 1.4rem 1rem 1rem; }
+  .onu-reloj { gap: .35rem; }
+  .onu-celda { min-width: 0; flex: 1; padding: .6rem .2rem .45rem; }
+}
+@media (prefers-reduced-motion: reduce) { .onu-punto { animation: none; } }
+.onu-compartir { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .8rem; }
+.onu-compartir-lbl {
+  font-family: var(--cond); font-size: .7rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); margin-right: .2rem;
+}
+.onu-btn {
+  font-family: var(--cond); font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+  color: var(--blanco); background: var(--onu-amarillo); border: 1px solid rgba(255,255,255,.35);
+  padding: .45rem .75rem; min-height: 36px; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; transition: background .2s, color .2s;
+}
+.onu-btn:hover, .onu-btn:focus-visible { background: var(--blanco); color: var(--onu-amarillo); outline: none; }
+
 /* ── RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; min-height: auto; }
@@ -522,6 +613,46 @@ footer {
 </style>
 </head>
 <body>
+
+<!-- CONTADOR PLAZO ONU (franja superior) -->
+<section class="onu-banner" id="plazo-onu" aria-live="polite">
+  <div class="onu-in">
+    <div>
+      <div class="onu-eyebrow"><span class="onu-punto"></span><span id="onu-titulo">Cuenta regresiva · Comité de Derechos Humanos de la ONU</span></div>
+      <h2 class="onu-titulo">Ecuador tiene 180 días para <em>cumplir</em> el dictamen de la ONU</h2>
+    </div>
+    <div class="onu-reloj">
+      <div class="onu-celda"><div class="onu-num" id="onu-d">--</div><div class="onu-unidad">Días</div></div>
+      <div class="onu-celda"><div class="onu-num" id="onu-h">--</div><div class="onu-unidad">Horas</div></div>
+      <div class="onu-celda"><div class="onu-num" id="onu-m">--</div><div class="onu-unidad">Min</div></div>
+      <div class="onu-celda"><div class="onu-num" id="onu-s">--</div><div class="onu-unidad">Seg</div></div>
+    </div>
+    <div>
+      <div class="onu-barra"><div class="onu-barra-fill" id="onu-barra"></div></div>
+      <div class="onu-barra-txt"><span id="onu-pasados">Día 1 de 180</span><span id="onu-pct">0%</span></div>
+      <p class="onu-vence" id="onu-vence">El plazo vence el <strong>6 de junio de 2027</strong>.</p>
+      <div class="onu-compartir">
+        <span class="onu-compartir-lbl">Compartir</span>
+        <a class="onu-btn" id="onu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="onu-btn" id="onu-x" href="#" target="_blank" rel="noopener">X</a>
+        <a class="onu-btn" id="onu-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="onu-btn" id="onu-copiar" type="button">Copiar</button>
+      </div>
+    </div>
+  </div>
+  <details class="onu-mas">
+    <summary>¿Qué debe hacer Ecuador?</summary>
+    <p>En el dictamen <strong>CCPR/C/146/D/3776/2020</strong>, el Comité de Derechos Humanos de las Naciones Unidas concluyó que el Estado ecuatoriano violó los artículos 14.1, 15 y 25 del Pacto Internacional de Derechos Civiles y Políticos en el caso de Rafael Correa Delgado. El Comité pidió a Ecuador que, en un plazo de 180 días, informe qué medidas ha tomado para cumplir. Ecuador está obligado a:</p>
+    <ul class="onu-lista">
+      <li>Reparar integralmente al afectado, incluida una indemnización adecuada.</li>
+      <li>Revisar el proceso “Sobornos” con todas las garantías del debido proceso.</li>
+      <li>Restablecer sus derechos políticos: elegir y ser elegido.</li>
+      <li>Restablecer el pago de su pensión vitalicia, incluidos los valores no pagados.</li>
+      <li>Publicar y difundir ampliamente el dictamen.</li>
+    </ul>
+    <div class="onu-fuente">Notificado a Ecuador el 8 de diciembre de 2026 · el plazo corre desde el 9 de diciembre · Fuente: dictamen CCPR/C/146/D/3776/2020, párrafos 11 a 13</div>
+  </details>
+</section>
 
 <!-- TOPBAR -->
 <nav class="topbar">
@@ -585,6 +716,87 @@ footer {
     </div>
   </div>
 </div>
+
+<script>
+(function () {
+  // Primer día del plazo (hora de Ecuador, UTC-5). Ecuador fue notificado el
+  // 8 de diciembre de 2026, así que el día 1 es el 9 de diciembre.
+  // Para cambiarla, edita solo esta línea.
+  var INICIO = new Date('2026-12-09T00:00:00-05:00');
+  var PLAZO_DIAS = 180;
+  var DIA = 86400000;
+  var FIN = new Date(INICIO.getTime() + PLAZO_DIAS * DIA);
+
+  var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  // Último día del plazo (el reloj llega a cero al terminar ese día), visto en Ecuador
+  var finLocal = new Date(FIN.getTime() - 1 - 5 * 3600000);
+  var finTxt = finLocal.getUTCDate() + ' de ' + meses[finLocal.getUTCMonth()] + ' de ' + finLocal.getUTCFullYear();
+
+  function $(id) { return document.getElementById(id); }
+  function dos(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function tick() {
+    var ahora = Date.now();
+    var resta = FIN.getTime() - ahora;
+    var pasado = Math.min(Math.max(ahora - INICIO.getTime(), 0), PLAZO_DIAS * DIA);
+    var pct = pasado / (PLAZO_DIAS * DIA) * 100;
+
+    if (resta <= 0) {
+      var vencidos = Math.floor(-resta / DIA);
+      $('onu-titulo').textContent = 'Plazo vencido · Comité de Derechos Humanos de la ONU';
+      $('onu-d').textContent = vencidos;
+      $('onu-h').textContent = $('onu-m').textContent = $('onu-s').textContent = '00';
+      $('onu-vence').innerHTML = 'El plazo venció el <strong>' + finTxt + '</strong>. Han pasado ' + vencidos + (vencidos === 1 ? ' día' : ' días') + ' desde entonces.';
+      $('onu-pasados').textContent = 'Día 180 de 180';
+      $('onu-barra').style.width = '100%';
+      $('onu-pct').textContent = '100%';
+      return;
+    }
+
+    $('onu-d').textContent = Math.floor(resta / DIA);
+    $('onu-h').textContent = dos(Math.floor(resta % DIA / 3600000));
+    $('onu-m').textContent = dos(Math.floor(resta % 3600000 / 60000));
+    $('onu-s').textContent = dos(Math.floor(resta % 60000 / 1000));
+    $('onu-barra').style.width = pct.toFixed(2) + '%';
+    $('onu-pct').textContent = Math.floor(pct) + '% transcurrido';
+    $('onu-pasados').textContent = 'Día ' + Math.min(Math.floor(pasado / DIA) + 1, PLAZO_DIAS) + ' de 180';
+    $('onu-vence').innerHTML = 'El plazo vence el <strong>' + finTxt + '</strong>.';
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ── Compartir ──
+  var URL_CONTADOR = 'https://monicaaleman.github.io/asambleista/#plazo-onu';
+  function mensaje() {
+    var resta = FIN.getTime() - Date.now();
+    var dias = Math.floor(resta / DIA); // igual que el número grande del contador
+    var texto;
+    if (resta <= 0) {
+      var v = Math.floor(-resta / DIA);
+      texto = 'Ecuador ya incumplió el plazo de 180 días que le dio el Comité de Derechos Humanos de la ONU para cumplir su dictamen' + (v > 0 ? ' (venció hace ' + v + (v === 1 ? ' día' : ' días') + ')' : '') + '.';
+    } else {
+      texto = (dias === 0 ? 'Falta menos de un día' : (dias === 1 ? 'Falta 1 día' : 'Faltan ' + dias + ' días')) + ' para que Ecuador cumpla el dictamen del Comité de Derechos Humanos de la ONU.';
+    }
+    return texto + ' Mira el contador aquí:';
+  }
+  function enlaces() {
+    var m = mensaje();
+    $('onu-wa').href = 'https://wa.me/?text=' + encodeURIComponent(m + ' ' + URL_CONTADOR);
+    $('onu-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(m) + '&url=' + encodeURIComponent(URL_CONTADOR);
+    $('onu-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(URL_CONTADOR) + '&quote=' + encodeURIComponent(m);
+  }
+  enlaces();
+  setInterval(enlaces, 60000);
+  ['onu-wa','onu-x','onu-fb'].forEach(function (id) { $(id).addEventListener('click', enlaces); });
+  $('onu-copiar').addEventListener('click', function () {
+    var btn = this, texto = mensaje() + ' ' + URL_CONTADOR;
+    function listo() { btn.textContent = '¡Copiado!'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(listo, function () { window.prompt('Copia este mensaje:', texto); });
+    } else { window.prompt('Copia este mensaje:', texto); }
+  });
+})();
+</script>
 
 <!-- PERFIL -->
 <section class="seccion" id="perfil">
