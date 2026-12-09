@@ -504,8 +504,8 @@ footer {
 
 /* ── CONTADOR PLAZO ONU (franja superior) ─────────────────── */
 .onu-banner {
-  --onu-rojo: #7A1626;
-  --onu-amarillo: #E9C46A;
+  --onu-rojo: #0092DC; /* celeste del logo */
+  --onu-amarillo: #0D3B8C; /* azul oscuro de la página */
   background: var(--onu-rojo);
   color: var(--blanco);
   padding: 1.75rem 2rem 1.25rem;
@@ -519,12 +519,12 @@ footer {
 .onu-eyebrow {
   font-family: var(--cond); font-size: .72rem; font-weight: 800;
   letter-spacing: .22em; text-transform: uppercase;
-  color: var(--onu-amarillo); margin-bottom: .4rem;
+  color: var(--blanco); margin-bottom: .4rem;
   display: flex; align-items: center; gap: .5rem;
 }
 .onu-punto {
   width: 9px; height: 9px; border-radius: 50%;
-  background: var(--onu-amarillo); flex: none;
+  background: var(--blanco); flex: none;
 }
 @keyframes onuLatido { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
 .onu-titulo {
@@ -534,20 +534,20 @@ footer {
 .onu-titulo em { font-style: italic; color: var(--onu-amarillo); }
 .onu-reloj { display: flex; gap: .5rem; }
 .onu-celda {
-  background: rgba(0,0,0,.18); border: 1px solid rgba(233,196,106,.25);
+  background: var(--onu-amarillo); border: 1px solid rgba(255,255,255,.25);
   padding: .7rem .6rem .5rem; min-width: 4.6rem; text-align: center;
 }
 .onu-num {
   font-family: var(--cond); font-weight: 800;
   font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1;
-  color: var(--onu-amarillo); font-variant-numeric: tabular-nums;
+  color: var(--blanco); font-variant-numeric: tabular-nums;
 }
 .onu-unidad {
   font-family: var(--cond); font-size: .62rem; font-weight: 700;
   letter-spacing: .18em; text-transform: uppercase;
   color: rgba(255,255,255,.85); margin-top: .3rem;
 }
-.onu-barra { height: 8px; background: rgba(0,0,0,.3); overflow: hidden; }
+.onu-barra { height: 8px; background: rgba(255,255,255,.3); overflow: hidden; }
 .onu-barra-fill { height: 100%; background: var(--onu-amarillo); width: 0; transition: width .6s ease; }
 .onu-barra-txt {
   display: flex; justify-content: space-between; gap: 1rem; margin-top: .4rem;
@@ -561,7 +561,7 @@ footer {
   cursor: pointer; font-family: var(--cond); font-size: .8rem; font-weight: 700;
   letter-spacing: .14em; text-transform: uppercase; color: var(--blanco);
 }
-.onu-mas summary:hover { color: var(--onu-amarillo); }
+.onu-mas summary:hover { text-decoration: underline; }
 .onu-mas p { margin: .8rem 0 .6rem; line-height: 1.7; max-width: 860px; color: rgba(255,255,255,.9); }
 .onu-lista { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: .5rem 1.5rem; }
 .onu-lista li { padding-left: 1.2rem; position: relative; line-height: 1.5; font-size: .95rem; }
@@ -587,11 +587,11 @@ footer {
 }
 .onu-btn {
   font-family: var(--cond); font-size: .78rem; font-weight: 700; letter-spacing: .06em;
-  color: var(--blanco); background: rgba(0,0,0,.2); border: 1px solid rgba(233,196,106,.45);
+  color: var(--blanco); background: var(--onu-amarillo); border: 1px solid rgba(255,255,255,.35);
   padding: .45rem .75rem; min-height: 36px; cursor: pointer; text-decoration: none;
   display: inline-flex; align-items: center; transition: background .2s, color .2s;
 }
-.onu-btn:hover, .onu-btn:focus-visible { background: var(--onu-amarillo); color: var(--onu-rojo); outline: none; }
+.onu-btn:hover, .onu-btn:focus-visible { background: var(--blanco); color: var(--onu-amarillo); outline: none; }
 
 /* ── RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 900px) {
