@@ -169,7 +169,7 @@
       <div class="opciones" role="radiogroup" aria-labelledby="t-tipo">
         <div class="opcion">
           <input type="radio" name="tipo" id="t-privado" value="privado" checked>
-          <label for="t-privado"><b>Trabajador privado</b><small>Con patrono, sector privado</small></label>
+          <label for="t-privado"><b>Trabajador privado</b><small>Con empleador, sector privado</small></label>
         </div>
         <div class="opcion">
           <input type="radio" name="tipo" id="t-publico" value="publico">
@@ -181,7 +181,7 @@
         </div>
         <div class="opcion">
           <input type="radio" name="tipo" id="t-independiente" value="independiente">
-          <label for="t-independiente"><b>Independiente o voluntario</b><small>Sin patrono, no cobra décimos</small></label>
+          <label for="t-independiente"><b>Independiente o voluntario</b><small>Sin empleador, no cobra décimos</small></label>
         </div>
       </div>
     </div>
@@ -211,7 +211,7 @@
 
   <section class="card explica" aria-labelledby="t-exp">
     <h2 id="t-exp">¿Qué <em>cambia?</em></h2>
-    <p>El Gobierno envió a la Asamblea una ley urgente por El Niño. El alivio para los damnificados es necesario y lo apoyamos. Pero dentro de esa ley se esconde una <strong>reforma permanente al IESS</strong> que le cobra a unos 2,7 millones de trabajadores con patrono, públicos y privados:</p>
+    <p>El Gobierno envió a la Asamblea una ley urgente por El Niño. El alivio para los damnificados es necesario y lo apoyamos. Pero dentro de esa ley se esconde una <strong>reforma permanente al IESS</strong> que le cobra a unos 2,7 millones de trabajadores con empleador, públicos y privados:</p>
     <ul style="padding-left:22px;margin-bottom:14px">
       <li>El décimo tercero y el décimo cuarto pasan a pagar aporte al IESS, personal y patronal, todos los años y para siempre.</li>
       <li><strong>Aportas más, pero tu jubilación no mejora:</strong> lo que pagas sobre los décimos no cuenta para tu pensión ni para tu cesantía.</li>
@@ -301,7 +301,7 @@
       $('g-etq').textContent = 'Como no cobras décimos';
       $('g-cifra').textContent = '$0,00';
       $('g-sub').textContent = 'no pagas más aporte';
-      $('mensaje-dec').innerHTML = 'El cobro sobre los décimos es solo para trabajadores con patrono, así que <strong>esta reforma no te toca</strong>.';
+      $('mensaje-dec').innerHTML = 'El cobro sobre los décimos es solo para trabajadores con empleador, así que <strong>esta reforma no te toca</strong>.';
     } else {
       $('g-etq').textContent = 'Perderías de tus décimos';
       $('g-cifra').textContent = '−' + fmt(pierde);
