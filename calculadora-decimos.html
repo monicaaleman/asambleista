@@ -149,11 +149,7 @@
   <div class="hd-in">
     <div class="eyebrow">Calculadora ciudadana</div>
     <h1>¿Cuánto te quitaría la reforma de Noboa a <em>tus décimos?</em> Y <em>tu jubilación</em> no mejora</h1>
-    <p class="bajada">Con la excusa de El Niño, el Gobierno envió una ley urgente que esconde una reforma permanente al IESS: cobra aporte sobre el décimo tercero y el décimo cuarto, pero esa plata no cuenta para tu pensión. Pagas más y tu jubilación sigue igual. Es el <strong>Atraco Navideño</strong>. Calcula cómo te afecta.</p>
-    <ol class="indice">
-      <li><a href="#t-datos"><span>1</span>Calculadora de décimos</a></li>
-      <li><a href="#t-pen"><span>2</span>Tu jubilación</a></li>
-    </ol>
+    <p class="bajada">Con la excusa de El Niño, el Gobierno envió una ley urgente que esconde una reforma permanente al IESS: cobra aporte sobre el décimo tercero y el décimo cuarto, pero esa plata no cuenta para tu pensión. Pagas más y tu jubilación sigue igual. Es el <strong>Atraco Navideño</strong>. Calcula cuánto te quitarían.</p>
   </div>
 </header>
 
@@ -194,7 +190,6 @@
   </section>
 
   <section class="card resultado" aria-live="polite" aria-labelledby="t-dec">
-    <div class="paso">1</div>
     <h2 id="t-dec">Así cambian <em>tus décimos</em></h2>
     <div class="grande">
       <div class="etq" id="g-etq">Perderías de tus décimos</div>
@@ -203,47 +198,6 @@
     </div>
     <div class="grid" id="datos"></div>
     <div class="mensaje" id="mensaje-dec"></div>
-  </section>
-
-  <section class="card resultado" aria-labelledby="t-pen">
-    <div class="paso">2</div>
-    <h2 id="t-pen">Pagas más, ¿y <em>tu jubilación?</em></h2>
-    <p class="ayuda" style="margin-bottom:18px">Llena estos datos aproximados para ver cuánto aportarías de más hasta jubilarte y qué recibirías a cambio en tu pensión.</p>
-
-    <div class="campo">
-      <label class="tit" for="prom">Promedio aproximado de tus 5 mejores años de sueldo (al mes)</label>
-      <div class="entrada"><span>$</span><input id="prom" type="number" inputmode="decimal" min="0" step="1" value="500"></div>
-      <p class="ayuda">Si no lo sabes, pon tu sueldo actual o el que esperas tener en tus mejores años.</p>
-    </div>
-    <div class="campo">
-      <label class="tit" for="edad-hoy">¿Cuántos años tienes hoy?</label>
-      <div class="entrada"><input id="edad-hoy" type="number" min="15" max="90" step="1" value="35" style="padding-left:14px"><span style="font-size:15px;font-weight:600">años</span></div>
-    </div>
-    <div class="fila2">
-      <div class="campo">
-        <label class="tit" for="edad">Edad a la que piensas jubilarte</label>
-        <div class="entrada"><input id="edad" type="number" min="40" max="90" step="1" value="60" style="padding-left:14px"><span>años</span></div>
-      </div>
-      <div class="campo">
-        <label class="tit" for="anios">Años de aporte que tendrás</label>
-        <div class="entrada"><input id="anios" type="number" min="0" max="50" step="1" value="30" style="padding-left:14px"><span>años</span></div>
-      </div>
-    </div>
-    <div class="aviso" id="aviso-jub" role="status"></div>
-
-    <div aria-live="polite">
-      <div class="grid" id="datos-pen"></div>
-      <div class="grande" style="border-bottom:0;margin-bottom:0;padding-bottom:8px">
-        <div class="etq" id="p-etq">Tu pensión con la reforma</div>
-        <div class="cifra" id="p-cifra">No sube</div>
-        <div class="sub" id="p-sub">al mes</div>
-      </div>
-      <div class="mensaje" id="mensaje"></div>
-    </div>
-
-    <div class="disclaimer">
-      <strong>Importante:</strong> el total aportado de más supone que ganas lo mismo que hoy hasta jubilarte y usa el salario básico de 2027 ($500); en la realidad los sueldos suben, así que la cifra sería mayor. La pensión es aproximada: depende de tu historia real de aportes, de las revalorizaciones anuales y de los límites de pensión mínima y máxima vigentes al jubilarte. Lo que no cambia es esto: según el texto del proyecto, los décimos <strong>no cuentan</strong> para calcular tu pensión. Los jubilados actuales no se ven afectados.
-    </div>
   </section>
 
   <section class="card" aria-labelledby="t-comp">
@@ -276,7 +230,7 @@
     <h3 id="t-met">Cómo se calcula</h3>
     <p><strong>Es una estimación</strong> basada en el texto del informe para primer debate de la Comisión (Disposiciones Reformatorias, que reforman los arts. 11 y 236 de la Ley de Seguridad Social y el art. 112 del Código del Trabajo) y en las tasas de aportación vigentes publicadas por el IESS: privado 9,45% personal y 11,15% patronal; servidor público 11,45% y 9,15%; municipal, bancario y entidades descentralizadas 11,45% y 11,15%.</p>
     <p>El cálculo del costo para el empleador no incluye el fondo de reserva: el texto no aclara si también se pagará sobre los décimos, lo que encarecería aún más el empleo formal.</p>
-    <p>Usa el salario básico de 2027 ($500). Supone un sueldo igual durante todo el año. El décimo tercero equivale a un sueldo mensual y el décimo cuarto a un salario básico. La pensión se calcula con el promedio de los cinco mejores años (art. 229 LSS) multiplicado por el coeficiente del IESS según los años de aporte (75% con 30 años, 100% con 40), con los mínimos del art. 234 LSS y los máximos vigentes como porcentaje del salario básico. Con la reforma, la pensión es la misma, porque el nuevo inciso del art. 236 dice que los décimos “no se considerarán para la determinación de la base de cálculo de las pensiones”. El total aportado de más es lo que te descontarían cada año multiplicado por los años que te faltan para jubilarte.</p>
+    <p>Usa el salario básico de 2027 ($500). Supone un sueldo igual durante todo el año. El décimo tercero equivale a un sueldo mensual y el décimo cuarto a un salario básico. La pensión no cambia, porque el nuevo inciso del art. 236 dice que los décimos “no se considerarán para la determinación de la base de cálculo de las pensiones”.</p>
     <p><strong>Los jubilados actuales no se ven afectados:</strong> no aportan, así que el cobro sobre los décimos no les toca. Los afiliados independientes y voluntarios tampoco: el cobro es solo para trabajadores con relación de dependencia.</p>
   </section>
 
@@ -355,95 +309,19 @@
       html += dato(fmt(decimos), 'Tus décimos al año (13.º + 14.º)', '');
       html += dato('−' + fmt(pierde), 'Te descontarían (' + (t.per * 100).toLocaleString('es-EC') + '% de aporte personal)', 'rojo');
       html += dato('+' + fmt(empleador), (tipo === 'publico' ? 'Pagaría de más el Estado, como tu empleador' : 'Pagaría de más tu empleador') + ' (' + (t.pat * 100).toLocaleString('es-EC') + '%)', '');
-      $('mensaje-dec').innerHTML = 'Hoy tus décimos llegan completos. Con la reforma, te descontarían <strong>' + fmt(pierde) + ' cada año</strong>, para siempre.';
+      $('mensaje-dec').innerHTML = 'Hoy tus décimos llegan completos. Con la reforma, te descontarían <strong>' + fmt(pierde) + ' cada año</strong>, para siempre. <strong>Y tu jubilación no sube ni un centavo</strong>, porque los décimos no cuentan para calcular tu pensión.';
     }
     $('datos').innerHTML = html;
-
-    // ---- 2. Simulador de jubilación
-    var leer = function (id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; };
-    var prom = leer('prom');
-    var edad = leer('edad');
-    var edadHoy = Math.floor(leer('edad-hoy'));
-    var anios = Math.floor(leer('anios'));
-    var avisoJ = $('aviso-jub');
-    var error = '';
-    if (!(prom > 0)) error = 'Ingresa el promedio aproximado de tus 5 mejores años de sueldo.';
-    else if (!(edad >= 18 && edad <= 90)) error = 'Ingresa una edad de jubilación entre 18 y 90 años.';
-    else if (!(anios >= 0)) error = 'Ingresa los años de aporte que tendrás al jubilarte.';
-    else if (!indep && !(edadHoy >= 15 && edadHoy <= edad)) error = 'Ingresa tu edad de hoy (no puede ser mayor que la edad a la que piensas jubilarte).';
-    else if (anios > edad - 15) error = 'Los años de aporte no pueden ser más que los años que habrás podido trabajar (desde los 15 años de edad). Revisa la edad y los años de aporte.';
-    var cumple = !error && (anios >= 40 || (edad >= 60 && anios >= 30) || (edad >= 65 && anios >= 15) || (edad >= 70 && anios >= 10));
-    if (!cumple && !error) error = 'Con esa edad y esos años de aporte todavía no cumplirías los requisitos de jubilación por vejez (60 años y 30 de aporte; 65 y 15; 70 y 10; o 40 años de aporte a cualquier edad).';
-    if (error) { prom = prom > 0 ? prom : 0; anios = anios >= 0 ? anios : 0; }
-    // Con el texto del informe para primer debate, los décimos no cuentan para la base de la pensión:
-    // la pensión es la misma con y sin reforma.
-    var pHoy = pension(prom, anios, sbu);
-    var faltan = Math.max(0, Math.ceil(edad - edadHoy));
-    var aportaMas = indep || !(sueldo > 0) ? 0 : pierde * faltan;
-
-    if (!cumple) {
-      avisoJ.textContent = error;
-      avisoJ.style.display = 'block';
-      $('datos-pen').innerHTML = '';
-      $('p-etq').textContent = 'Revisa tus datos';
-      $('p-cifra').textContent = '—';
-      $('p-cifra').style.color = 'var(--gris)';
-      $('p-sub').textContent = '';
-      $('mensaje').innerHTML = '';
-    } else {
-      avisoJ.style.display = 'none';
-      var html2 = '';
-      if (!indep && aportaMas > 0) {
-        html2 += dato('−' + fmt0(aportaMas), 'Te descontarían de tus décimos de aquí a tu jubilación (' + faltan + (faltan === 1 ? ' año' : ' años') + ')', 'rojo');
-      }
-      html2 += dato(fmt(pHoy), 'Tu pensión con la ley actual (al mes)', '');
-      html2 += dato(fmt(pHoy), 'Tu pensión con la reforma (al mes)', '');
-      $('datos-pen').innerHTML = html2;
-      $('p-etq').textContent = 'Lo que ganas a cambio en tu pensión';
-      $('p-cifra').textContent = '$0,00';
-      $('p-cifra').style.color = indep ? 'var(--azul)' : '';
-      $('p-sub').textContent = indep ? 'la reforma no cambia tu pensión' : 'ni un centavo más al mes';
-      var m;
-      if (indep) {
-        m = 'Como afiliado independiente o voluntario, <strong>la reforma no cambia tu aporte ni tu pensión</strong>.';
-      } else if (aportaMas > 0) {
-        m = '<strong>Pagas más y te jubilas con lo mismo:</strong> de aquí a tu jubilación te descontarían unos ' + fmt0(aportaMas) + ' de tus décimos, y tu pensión no sube ni un centavo, porque los décimos no cuentan para calcularla.';
-      } else {
-        m = 'Pagas más por tus décimos y <strong>tu pensión no mejora ni un centavo</strong>, porque los décimos no cuentan para calcularla.';
-      }
-      $('mensaje').innerHTML = m;
-    }
 
     // ---- Compartir
     var url = location.href.split('#')[0];
     if (indep || !(sueldo > 0)) {
       textoCompartir = 'Con el #AtracoNavideño, los trabajadores pagarían aporte al IESS sobre sus décimos y su pensión no subiría ni un centavo. Calcula cuánto pierdes tú:';
     } else {
-      textoCompartir = 'Con el #AtracoNavideño, perdería ' + fmt(pierde) + ' al año de mis décimos' + (cumple && aportaMas > 0 ? ' (' + fmt0(aportaMas) + ' hasta jubilarme)' : '') + ', y mi pensión no subiría ni un centavo. Calcula cuánto pierdes tú:';
+      textoCompartir = 'Con el #AtracoNavideño, perdería ' + fmt(pierde) + ' al año de mis décimos, y mi pensión no subiría ni un centavo. Calcula cuánto pierdes tú:';
     }
     $('b-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(textoCompartir) + '&url=' + encodeURIComponent(url);
     $('b-wa').href = 'https://wa.me/?text=' + encodeURIComponent(textoCompartir + ' ' + url);
-  }
-
-  // Coeficientes del IESS por años de aporte (10 a 35 años: +1,25 puntos por año)
-  var COEF_ALTO = { 36: 0.8325, 37: 0.8605, 38: 0.8970, 39: 0.9430 };
-  function coeficiente(n) {
-    if (n >= 40) return 1;
-    if (n >= 36) return COEF_ALTO[n];
-    if (n >= 10) return 0.5 + (n - 10) * 0.0125;
-    return 0.5;
-  }
-  // Pensión mínima (art. 234 LSS) y máxima, como porcentaje del salario básico
-  function minimo(n, sbu) {
-    var f = n >= 40 ? 1 : n >= 36 ? 0.9 : n >= 31 ? 0.8 : n >= 21 ? 0.7 : n >= 11 ? 0.6 : 0.5;
-    return f * sbu;
-  }
-  function maximo(n, sbu) {
-    var f = n >= 40 ? 5.5 : n >= 35 ? 5 : n >= 30 ? 4.5 : n >= 25 ? 4 : n >= 20 ? 3.5 : n >= 15 ? 3 : 2.5;
-    return f * sbu;
-  }
-  function pension(base, n, sbu) {
-    return Math.min(Math.max(base * coeficiente(n), minimo(n, sbu)), maximo(n, sbu));
   }
 
   function dato(v, t, c) {
@@ -461,10 +339,7 @@
     }
   });
 
-  var promEditado = false;
-  $('prom').addEventListener('input', function () { promEditado = true; });
-  $('sueldo').addEventListener('input', function () { if (!promEditado) { $('prom').value = $('sueldo').value; } });
-  ['sueldo', 'prom', 'edad-hoy', 'edad', 'anios'].forEach(function (id) { $(id).addEventListener('input', calcular); });
+  ['sueldo'].forEach(function (id) { $(id).addEventListener('input', calcular); });
   document.querySelectorAll('input[name="tipo"]').forEach(function (r) { r.addEventListener('change', calcular); });
   calcular();
 })();
