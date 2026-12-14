@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora: ¿cuánto te quitaría la reforma de Noboa a tus décimos y cómo cambia tu jubilación? · Mónica Alemán</title>
-<meta name="description" content="Calcula cuánto perderías de tu décimo tercero y décimo cuarto, y cómo cambiaría tu pensión, con la reforma al IESS escondida en el Atraco Navideño, el proyecto de ley urgente del Gobierno.">
-<meta property="og:title" content="¿Cuánto te quitaría la reforma de Noboa a tus décimos y cómo cambia tu jubilación?">
+<title>Calculadora: ¿cuánto te quitaría la reforma de Noboa a tus décimos? Y tu jubilación no mejora · Mónica Alemán</title>
+<meta name="description" content="Calcula cuánto perderías de tu décimo tercero y décimo cuarto con la reforma al IESS escondida en el Atraco Navideño, el proyecto de ley urgente del Gobierno, y por qué tu pensión no sube ni un centavo.">
+<meta property="og:title" content="¿Cuánto te quitaría la reforma de Noboa a tus décimos? Y tu jubilación no mejora">
 <meta property="og:description" content="Calcula en segundos cuánto perderías de tus décimos con el Atraco Navideño.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,11 +148,11 @@
 <header>
   <div class="hd-in">
     <div class="eyebrow">Calculadora ciudadana</div>
-    <h1>¿Cuánto te quitaría la reforma de Noboa a <em>tus décimos</em> y cómo cambia <em>tu jubilación?</em></h1>
-    <p class="bajada">Con la excusa de El Niño, el Gobierno envió una ley urgente que esconde una reforma permanente al IESS: cobra aporte sobre el décimo tercero y el décimo cuarto, y cambia la fórmula de las pensiones. Es el <strong>Atraco Navideño</strong>. Calcula cómo te afecta.</p>
+    <h1>¿Cuánto te quitaría la reforma de Noboa a <em>tus décimos?</em> Y <em>tu jubilación</em> no mejora</h1>
+    <p class="bajada">Con la excusa de El Niño, el Gobierno envió una ley urgente que esconde una reforma permanente al IESS: cobra aporte sobre el décimo tercero y el décimo cuarto, pero esa plata no cuenta para tu pensión. Pagas más y tu jubilación sigue igual. Es el <strong>Atraco Navideño</strong>. Calcula cómo te afecta.</p>
     <ol class="indice">
       <li><a href="#t-datos"><span>1</span>Calculadora de décimos</a></li>
-      <li><a href="#t-pen"><span>2</span>Cálculo de jubilación</a></li>
+      <li><a href="#t-pen"><span>2</span>Tu jubilación</a></li>
     </ol>
   </div>
 </header>
@@ -207,13 +207,17 @@
 
   <section class="card resultado" aria-labelledby="t-pen">
     <div class="paso">2</div>
-    <h2 id="t-pen">Simula <em>tu jubilación</em></h2>
-    <p class="ayuda" style="margin-bottom:18px">Llena estos datos aproximados para ver cómo cambiaría tu pensión mensual.</p>
+    <h2 id="t-pen">Pagas más, ¿y <em>tu jubilación?</em></h2>
+    <p class="ayuda" style="margin-bottom:18px">Llena estos datos aproximados para ver cuánto aportarías de más hasta jubilarte y qué recibirías a cambio en tu pensión.</p>
 
     <div class="campo">
       <label class="tit" for="prom">Promedio aproximado de tus 5 mejores años de sueldo (al mes)</label>
       <div class="entrada"><span>$</span><input id="prom" type="number" inputmode="decimal" min="0" step="1" value="500"></div>
       <p class="ayuda">Si no lo sabes, pon tu sueldo actual o el que esperas tener en tus mejores años.</p>
+    </div>
+    <div class="campo">
+      <label class="tit" for="edad-hoy">¿Cuántos años tienes hoy?</label>
+      <div class="entrada"><input id="edad-hoy" type="number" min="15" max="90" step="1" value="35" style="padding-left:14px"><span style="font-size:15px;font-weight:600">años</span></div>
     </div>
     <div class="fila2">
       <div class="campo">
@@ -230,15 +234,15 @@
     <div aria-live="polite">
       <div class="grid" id="datos-pen"></div>
       <div class="grande" style="border-bottom:0;margin-bottom:0;padding-bottom:8px">
-        <div class="etq" id="p-etq">Tu pensión bajaría</div>
-        <div class="cifra" id="p-cifra">−$0,00</div>
+        <div class="etq" id="p-etq">Tu pensión con la reforma</div>
+        <div class="cifra" id="p-cifra">No sube</div>
         <div class="sub" id="p-sub">al mes</div>
       </div>
       <div class="mensaje" id="mensaje"></div>
     </div>
 
     <div class="disclaimer">
-      <strong>Importante:</strong> este cálculo supone que tus 5 mejores años de sueldo son todos posteriores a la reforma. Si son anteriores, tu pensión no cambia; si unos son anteriores y otros posteriores, el efecto sería menor, y la forma exacta de combinarlos la definiría el IESS en un reglamento que aún no existe. El valor final también depende de tu historia real de aportes, de las revalorizaciones anuales y de los límites de pensión mínima y máxima vigentes al jubilarte. Valores con el salario básico de 2027 ($500). Los jubilados actuales no se ven afectados.
+      <strong>Importante:</strong> el total aportado de más supone que ganas lo mismo que hoy hasta jubilarte y usa el salario básico de 2027 ($500); en la realidad los sueldos suben, así que la cifra sería mayor. La pensión es aproximada: depende de tu historia real de aportes, de las revalorizaciones anuales y de los límites de pensión mínima y máxima vigentes al jubilarte. Lo que no cambia es esto: según el texto del proyecto, los décimos <strong>no cuentan</strong> para calcular tu pensión. Los jubilados actuales no se ven afectados.
     </div>
   </section>
 
@@ -256,23 +260,24 @@
     <p>El Ejecutivo envió a la Asamblea un proyecto calificado como urgente en materia económica. Tiene dos partes de peso muy distinto:</p>
     <ol>
       <li><strong>Medidas temporales para los afectados por El Niño</strong> (hasta el 31 de diciembre de 2027): diferimiento de cuotas de crédito, facilidades tributarias, protección a inquilinos, entre otras. Solo alcanzan a quienes constan en el registro oficial: unas 155 mil personas impactadas.</li>
-      <li><strong>Una reforma permanente al IESS</strong> que golpea a unos 3,4 millones de afiliados:
+      <li><strong>Una reforma permanente al IESS</strong> que golpea a unos 2,8 millones de trabajadores con patrono, privados y públicos:
         <ul style="padding-left:20px;margin-top:6px">
-          <li>El décimo tercero y el décimo cuarto pasan a pagar aporte al IESS, personal y patronal. Esto alcanza a unos 2,8 millones de trabajadores con patrono, privados y públicos.</li>
-          <li>La base de la pensión se calcula sumando todo lo aportado en el año, décimos incluidos, y <strong>dividiendo para 14 en lugar de 12</strong>. Como el décimo cuarto es igual para todos (un salario básico), quien gana más del básico ve bajar su base. Los cerca de 590 mil independientes y voluntarios, que no cobran décimos, ven bajar su base un 14,3%.</li>
+          <li>El décimo tercero y el décimo cuarto pasan a pagar aporte al IESS, personal y patronal, todos los años. Según el IESS, son unos USD 802 millones en 2027.</li>
+          <li>Pero esos aportes <strong>no cuentan para tu pensión</strong>: el texto dice expresamente que los décimos no se consideran para calcularla. Pagas más y te jubilas con lo mismo.</li>
         </ul>
       </li>
     </ol>
-    <p>Por cada persona impactada por El Niño, unos 22 afiliados salen perjudicados. Y el sistema de pensiones no tiene relación con el fenómeno climático: el déficit del IESS es anterior.</p>
+    <p>Por cada persona impactada por El Niño, unos 18 trabajadores pagan la cuenta. Y el sistema de pensiones no tiene relación con el fenómeno climático: el déficit del IESS es anterior.</p>
     <div class="lema">Medidas temporales. Cobros permanentes.</div>
+    <p style="margin-top:14px"><strong>¿Qué cambió en el proyecto?</strong> El texto original dividía para 14 lo aportado en el año para calcular la pensión, lo que bajaba la pensión de quien gana más del básico y de los independientes. En el informe para primer debate, la Comisión quitó eso: la pensión se sigue calculando como hoy y los independientes y voluntarios ya no se ven afectados. El cobro sobre los décimos <strong>se mantiene igual</strong>.</p>
   </section>
 
   <section class="card nota" aria-labelledby="t-met">
     <h3 id="t-met">Cómo se calcula</h3>
-    <p><strong>Es una estimación</strong> basada en el texto del proyecto (Disposiciones Reformatorias, que reforman los arts. 11 y 236 de la Ley de Seguridad Social y el art. 112 del Código del Trabajo) y en las tasas de aportación vigentes publicadas por el IESS: privado 9,45% personal y 11,15% patronal; servidor público 11,45% y 9,15%; municipal, bancario y entidades descentralizadas 11,45% y 11,15%.</p>
-    <p>El cálculo del costo para el empleador no incluye el fondo de reserva: el proyecto no aclara si también se pagará sobre los décimos, lo que encarecería aún más el empleo formal.</p>
-    <p>Usa el salario básico de 2027 ($500). Supone un sueldo igual durante todo el año. El décimo tercero equivale a un sueldo mensual y el décimo cuarto a un salario básico. La pensión se calcula con el promedio de los cinco mejores años (art. 229 LSS) multiplicado por el coeficiente del IESS según los años de aporte (75% con 30 años, 100% con 40), con los mínimos del art. 234 LSS y los máximos vigentes como porcentaje del salario básico. Con la reforma, cada año suma las bases, incluidos los décimos, y divide para 14.</p>
-    <p><strong>Los jubilados actuales no se ven afectados:</strong> la reforma no toca las pensiones que ya se pagan. El cambio de fórmula aplica solo a los años aportados después de que la ley entre en vigencia (Disposición Transitoria Cuarta). Si tus mejores años de sueldo son anteriores a la ley, tu pensión se calcula con la regla actual.</p>
+    <p><strong>Es una estimación</strong> basada en el texto del informe para primer debate de la Comisión (Disposiciones Reformatorias, que reforman los arts. 11 y 236 de la Ley de Seguridad Social y el art. 112 del Código del Trabajo) y en las tasas de aportación vigentes publicadas por el IESS: privado 9,45% personal y 11,15% patronal; servidor público 11,45% y 9,15%; municipal, bancario y entidades descentralizadas 11,45% y 11,15%.</p>
+    <p>El cálculo del costo para el empleador no incluye el fondo de reserva: el texto no aclara si también se pagará sobre los décimos, lo que encarecería aún más el empleo formal.</p>
+    <p>Usa el salario básico de 2027 ($500). Supone un sueldo igual durante todo el año. El décimo tercero equivale a un sueldo mensual y el décimo cuarto a un salario básico. La pensión se calcula con el promedio de los cinco mejores años (art. 229 LSS) multiplicado por el coeficiente del IESS según los años de aporte (75% con 30 años, 100% con 40), con los mínimos del art. 234 LSS y los máximos vigentes como porcentaje del salario básico. Con la reforma, la pensión es la misma, porque el nuevo inciso del art. 236 dice que los décimos “no se considerarán para la determinación de la base de cálculo de las pensiones”. El total aportado de más es lo que te descontarían cada año multiplicado por los años que te faltan para jubilarte.</p>
+    <p><strong>Los jubilados actuales no se ven afectados:</strong> no aportan, así que el cobro sobre los décimos no les toca. Los afiliados independientes y voluntarios tampoco: el cobro es solo para trabajadores con relación de dependencia.</p>
   </section>
 
 </main>
@@ -310,11 +315,10 @@
   var textoCompartir = '';
 
   var SBU = 500;   // Salario básico unificado 2027
-  var PORC = 0.75; // Ejemplo: 30 años de aportes y 60 de edad
 
   function calcular() {
     var sueldo = num('sueldo', 0);
-    var sbu = SBU, porc = PORC;
+    var sbu = SBU;
     var tipoEl = document.querySelector('input[name="tipo"]:checked');
     var tipo = tipoEl ? tipoEl.value : 'privado';
     var t = TASAS[tipo];
@@ -323,13 +327,6 @@
     var decimos = indep ? 0 : sueldo + sbu;
     var pierde = decimos * t.per;
     var empleador = decimos * t.pat;
-
-    var baseHoy = sueldo;
-    var baseRef = indep ? (12 * sueldo) / 14 : (13 * sueldo + sbu) / 14;
-    var penHoy = baseHoy * porc;
-    var penRef = baseRef * porc;
-    var difPen = penRef - penHoy;
-    var difBasePct = baseHoy > 0 ? ((baseRef - baseHoy) / baseHoy) * 100 : 0;
 
     var aviso = $('aviso');
     if (!indep && sueldo > 0 && sueldo < sbu) {
@@ -349,8 +346,8 @@
     } else if (indep) {
       $('g-etq').textContent = 'Como no cobras décimos';
       $('g-cifra').textContent = '$0,00';
-      $('g-sub').textContent = 'no pagas más aporte… pero mira cómo cambia tu jubilación';
-      $('mensaje-dec').innerHTML = 'El cobro sobre los décimos no te toca, pero <strong>la reforma igual te afecta en tu jubilación</strong>.';
+      $('g-sub').textContent = 'no pagas más aporte';
+      $('mensaje-dec').innerHTML = 'El cobro sobre los décimos es solo para trabajadores con patrono, así que <strong>esta reforma no te toca</strong>.';
     } else {
       $('g-etq').textContent = 'Perderías de tus décimos';
       $('g-cifra').textContent = '−' + fmt(pierde);
@@ -366,21 +363,23 @@
     var leer = function (id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; };
     var prom = leer('prom');
     var edad = leer('edad');
+    var edadHoy = Math.floor(leer('edad-hoy'));
     var anios = Math.floor(leer('anios'));
     var avisoJ = $('aviso-jub');
     var error = '';
     if (!(prom > 0)) error = 'Ingresa el promedio aproximado de tus 5 mejores años de sueldo.';
     else if (!(edad >= 18 && edad <= 90)) error = 'Ingresa una edad de jubilación entre 18 y 90 años.';
     else if (!(anios >= 0)) error = 'Ingresa los años de aporte que tendrás al jubilarte.';
+    else if (!indep && !(edadHoy >= 15 && edadHoy <= edad)) error = 'Ingresa tu edad de hoy (no puede ser mayor que la edad a la que piensas jubilarte).';
     else if (anios > edad - 15) error = 'Los años de aporte no pueden ser más que los años que habrás podido trabajar (desde los 15 años de edad). Revisa la edad y los años de aporte.';
     var cumple = !error && (anios >= 40 || (edad >= 60 && anios >= 30) || (edad >= 65 && anios >= 15) || (edad >= 70 && anios >= 10));
     if (!cumple && !error) error = 'Con esa edad y esos años de aporte todavía no cumplirías los requisitos de jubilación por vejez (60 años y 30 de aporte; 65 y 15; 70 y 10; o 40 años de aporte a cualquier edad).';
     if (error) { prom = prom > 0 ? prom : 0; anios = anios >= 0 ? anios : 0; }
-    var bHoy = prom;
-    var bRef = indep ? (12 * prom) / 14 : (13 * prom + sbu) / 14;
-    var pHoy = pension(bHoy, anios, sbu);
-    var pRef = pension(bRef, anios, sbu);
-    var dif = pRef - pHoy;
+    // Con el texto del informe para primer debate, los décimos no cuentan para la base de la pensión:
+    // la pensión es la misma con y sin reforma.
+    var pHoy = pension(prom, anios, sbu);
+    var faltan = Math.max(0, Math.ceil(edad - edadHoy));
+    var aportaMas = indep || !(sueldo > 0) ? 0 : pierde * faltan;
 
     if (!cumple) {
       avisoJ.textContent = error;
@@ -393,33 +392,34 @@
       $('mensaje').innerHTML = '';
     } else {
       avisoJ.style.display = 'none';
-      $('datos-pen').innerHTML =
-        dato(fmt(pHoy), 'Con la ley actual, tu pensión sería (al mes)', '') +
-        dato(fmt(pRef), 'Con la reforma, tu pensión sería (al mes)', dif < -0.005 ? 'rojo' : '');
-      var baja = dif < -0.005;
-      $('p-etq').textContent = baja ? 'Tu pensión bajaría' : 'Tu pensión';
-      $('p-cifra').textContent = baja ? '−' + fmt(dif) : 'No cambia';
-      $('p-cifra').style.color = baja ? '' : 'var(--azul)';
-      $('p-sub').textContent = baja ? 'al mes, unos ' + fmt(dif * 13) + ' al año (incluida la 13.ª pensión)' : 'aunque ' + (indep ? 'aportes lo mismo' : 'pagues más por tus décimos');
+      var html2 = '';
+      if (!indep && aportaMas > 0) {
+        html2 += dato('−' + fmt0(aportaMas), 'Te descontarían de tus décimos de aquí a tu jubilación (' + faltan + (faltan === 1 ? ' año' : ' años') + ')', 'rojo');
+      }
+      html2 += dato(fmt(pHoy), 'Tu pensión con la ley actual (al mes)', '');
+      html2 += dato(fmt(pHoy), 'Tu pensión con la reforma (al mes)', '');
+      $('datos-pen').innerHTML = html2;
+      $('p-etq').textContent = 'Lo que ganas a cambio en tu pensión';
+      $('p-cifra').textContent = '$0,00';
+      $('p-cifra').style.color = indep ? 'var(--azul)' : '';
+      $('p-sub').textContent = indep ? 'la reforma no cambia tu pensión' : 'ni un centavo más al mes';
       var m;
-      if (indep && baja) {
-        m = 'Aportas lo mismo, pero el IESS dividiría tu aporte para 14: <strong>tu pensión sería ' + fmt(dif) + ' menor cada mes</strong>.';
-      } else if (baja) {
-        m = '<strong>Aportas más y te jubilas con menos:</strong> pagas más por tus décimos y tu pensión sería ' + fmt(dif) + ' menor cada mes.';
-      } else if (!indep) {
-        m = 'Pagas más por tus décimos y <strong>tu pensión no mejora ni un centavo</strong>.';
+      if (indep) {
+        m = 'Como afiliado independiente o voluntario, <strong>la reforma no cambia tu aporte ni tu pensión</strong>.';
+      } else if (aportaMas > 0) {
+        m = '<strong>Pagas más y te jubilas con lo mismo:</strong> de aquí a tu jubilación te descontarían unos ' + fmt0(aportaMas) + ' de tus décimos, y tu pensión no sube ni un centavo, porque los décimos no cuentan para calcularla.';
       } else {
-        m = 'Con estos datos, tu pensión queda en el mínimo o el máximo legal, así que no cambiaría.';
+        m = 'Pagas más por tus décimos y <strong>tu pensión no mejora ni un centavo</strong>, porque los décimos no cuentan para calcularla.';
       }
       $('mensaje').innerHTML = m;
     }
 
     // ---- Compartir
     var url = location.href.split('#')[0];
-    if (indep) {
-      textoCompartir = (cumple && dif < -0.005) ? 'Con el #AtracoNavideño, aunque aporto lo mismo, mi jubilación podría ser ' + fmt(dif) + ' menor cada mes. Calcula cuánto pierdes tú:' : 'El #AtracoNavideño divide para 14 lo que aportan los afiliados independientes y voluntarios. Calcula cuánto pierdes tú:';
+    if (indep || !(sueldo > 0)) {
+      textoCompartir = 'Con el #AtracoNavideño, los trabajadores pagarían aporte al IESS sobre sus décimos y su pensión no subiría ni un centavo. Calcula cuánto pierdes tú:';
     } else {
-      textoCompartir = 'Con el #AtracoNavideño, perdería ' + fmt(pierde) + ' al año de mis décimos' + (cumple && dif < -0.005 ? ', y mi jubilación podría ser ' + fmt(dif) + ' menor cada mes' : '') + '. Calcula cuánto pierdes tú:';
+      textoCompartir = 'Con el #AtracoNavideño, perdería ' + fmt(pierde) + ' al año de mis décimos' + (cumple && aportaMas > 0 ? ' (' + fmt0(aportaMas) + ' hasta jubilarme)' : '') + ', y mi pensión no subiría ni un centavo. Calcula cuánto pierdes tú:';
     }
     $('b-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(textoCompartir) + '&url=' + encodeURIComponent(url);
     $('b-wa').href = 'https://wa.me/?text=' + encodeURIComponent(textoCompartir + ' ' + url);
@@ -464,7 +464,7 @@
   var promEditado = false;
   $('prom').addEventListener('input', function () { promEditado = true; });
   $('sueldo').addEventListener('input', function () { if (!promEditado) { $('prom').value = $('sueldo').value; } });
-  ['sueldo', 'prom', 'edad', 'anios'].forEach(function (id) { $(id).addEventListener('input', calcular); });
+  ['sueldo', 'prom', 'edad-hoy', 'edad', 'anios'].forEach(function (id) { $(id).addEventListener('input', calcular); });
   document.querySelectorAll('input[name="tipo"]').forEach(function (r) { r.addEventListener('change', calcular); });
   calcular();
 })();
